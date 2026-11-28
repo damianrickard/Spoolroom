@@ -113,6 +113,8 @@ struct MobileInventory: View {
                         Text("Start with the brand, material, color, and roll count.")
                     } actions: {
                         Button("Add filament") { present(.add) }.buttonStyle(.borderedProminent)
+                        Button("Scan spool", systemImage: "barcode.viewfinder") { present(.scan) }
+                            .buttonStyle(.bordered)
                         Text("Already using Spoolroom on your Mac? Enable iCloud in Settings.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }.padding(.vertical, 32)
@@ -170,6 +172,7 @@ struct MobileInventory: View {
                 } label: {
                     Label("Filter and sort", systemImage: material.isEmpty && !lowOnly ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
                 }
+                Button { present(.scan) } label: { Label("Scan spool", systemImage: "barcode.viewfinder") }
                 Button { present(.add) } label: { Label("Add filament", systemImage: "plus") }
             }
         }

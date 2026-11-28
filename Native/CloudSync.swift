@@ -18,6 +18,38 @@ protocol InventoryCloudTransport {
     func save(_ inventory: InventoryData, replacing: CloudInventoryRevision, operationID: String) async throws -> String
 }
 
+// Build 3 rewrites the inventory attachment when a Mac user edits a spool.
+// Keep barcode associations in their own field of the same change-tagged
+// record, so those writes can still update stock without discarding links.
+enum CloudBarcodeLinks {
+    static let field = "barcodeLinks"
+    private typealias Links = [String: [String: Int]]
+
+    static func attach(from inventory: InventoryData, to record: CKRecord, file: URL) throws {
+        var links: Links = [:]
+        for product in inventory.products {
+            if let codes = product.barcodeCapacities, !codes.isEmpty { links[product.id] = codes }
+        }
+        if links.isEmpty {
+            record[field] = nil
+        } else {
+            try JSONEncoder().encode(links).write(to: file, options: .atomic)
+            record[field] = CKAsset(fileURL: file)
+        }
+    }
+
+    static func restore(from record: CKRecord, into inventory: inout InventoryData) throws {
+        guard let fieldValue = record[field] else { return }
+        guard let file = (fieldValue as? CKAsset)?.fileURL else {
+            throw InventoryError("iCloud could not read the saved barcode matches. Try syncing again.")
+        }
+        let links = try JSONDecoder().decode(Links.self, from: Data(contentsOf: file))
+        for index in inventory.products.indices {
+            inventory.products[index].barcodeCapacities = links[inventory.products[index].id]
+        }
+    }
+}
+
 private struct PrivateCloudDatabase: InventoryCloudTransport {
     let identifier: String
     private var container: CKContainer { CKContainer(identifier: identifier) }
@@ -53,7 +85,8 @@ private struct PrivateCloudDatabase: InventoryCloudTransport {
                   let file = (record["snapshot"] as? CKAsset)?.fileURL else {
                 throw InventoryError("The iCloud record has an unreadable inventory attachment.")
             }
-            let data = try JSONDecoder().decode(InventoryData.self, from: Data(contentsOf: file))
+            var data = try JSONDecoder().decode(InventoryData.self, from: Data(contentsOf: file))
+            try CloudBarcodeLinks.restore(from: record, into: &data)
             try data.validate()
             return CloudInventoryRevision(tag: tag, inventory: data, operationID: record["operationID"] as? String, record: record)
         } catch let error as CKError where error.code == .unknownItem {
@@ -63,9 +96,14 @@ private struct PrivateCloudDatabase: InventoryCloudTransport {
 
     func save(_ inventory: InventoryData, replacing revision: CloudInventoryRevision, operationID: String) async throws -> String {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("Spoolroom-\(UUID().uuidString).json")
-        defer { try? FileManager.default.removeItem(at: file) }
+        let linksFile = file.deletingPathExtension().appendingPathExtension("barcodes.json")
+        defer {
+            try? FileManager.default.removeItem(at: file)
+            try? FileManager.default.removeItem(at: linksFile)
+        }
         try JSONEncoder().encode(inventory).write(to: file, options: .atomic)
         let record = revision.record ?? CKRecord(recordType: "SpoolroomInventory", recordID: recordID)
+        try CloudBarcodeLinks.attach(from: inventory, to: record, file: linksFile)
         record["formatVersion"] = NSNumber(value: 1)
         record["snapshot"] = CKAsset(fileURL: file)
         record["operationID"] = operationID as CKRecordValue

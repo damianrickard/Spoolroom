@@ -12,6 +12,10 @@ xcrun swiftc -swift-version 5 -module-cache-path "$cache" \
   Native/Model.swift Native/Store.swift Tests/store/InventoryStoreTests.swift \
   -o "$test_dir/store"
 "$test_dir/store"
+xcrun swiftc -swift-version 5 -module-cache-path "$cache" \
+  Native/Model.swift Mobile/BarcodeCatalog.swift Tests/barcode/BarcodeCatalogTests.swift \
+  -o "$test_dir/catalog"
+"$test_dir/catalog"
 xcrun swiftc -swift-version 5 -D SPOOLROOM_ICLOUD -module-cache-path "$cache" \
   Native/Model.swift Native/Store.swift Native/InventoryMerge.swift Native/CloudSync.swift \
   Tests/sync/CloudSyncTests.swift -o "$test_dir/sync"

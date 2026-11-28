@@ -193,13 +193,36 @@ final class InventoryStore: ObservableObject {
         }
     }
 
-    func restock(productID: String, count: Int, capacity: Int) throws {
+    func updateBarcodeMatch(_ barcode: String, expected: BarcodeMatch, replacement: BarcodeMatch?) throws {
+        guard let key = SpoolBarcode.canonical(barcode) else { throw InventoryError("Enter a valid package barcode.") }
+        try change { draft in
+            guard let source = draft.products.firstIndex(where: { $0.id == expected.productID }),
+                  draft.products[source].barcodeCapacities?[key] == expected.capacity else {
+                throw InventoryError("This barcode match changed. Close the editor and review its current match.")
+            }
+            draft.products[source].barcodeCapacities?.removeValue(forKey: key)
+            if draft.products[source].barcodeCapacities?.isEmpty == true {
+                draft.products[source].barcodeCapacities = nil
+            }
+            if let replacement {
+                guard let target = draft.products.firstIndex(where: { $0.id == replacement.productID }) else {
+                    throw InventoryError("The selected filament is no longer in the inventory.")
+                }
+                try draft.products[target].linkBarcode(key, capacity: replacement.capacity)
+            }
+        }
+    }
+
+    func restock(productID: String, count: Int, capacity: Int, barcode: String? = nil) throws {
         guard (1...999).contains(count), (1...100_000).contains(capacity) else {
             throw InventoryError("Enter 1 to 999 rolls and a capacity between 1 and 100,000 grams.")
         }
         try change { draft in
             guard let p = draft.products.firstIndex(where: { $0.id == productID }) else {
                 throw InventoryError("This filament is no longer in the inventory.")
+            }
+            if let barcode {
+                try draft.products[p].linkBarcode(barcode, capacity: capacity)
             }
             draft.products[p].rolls.append(contentsOf: (0..<count).map { _ in Roll(capacity: capacity, left: capacity) })
             draft.products[p].wanted = max(0, draft.products[p].wanted - count)

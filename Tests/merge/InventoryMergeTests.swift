@@ -91,6 +91,45 @@ enum InventoryMergeTests {
         shopping.products[0].wanted = 7
         try conflict("planned purchase edit coinciding with an equal receipt quantity") { _ = try merge(firstPurchase, shopping) }
 
+        // Independent package aliases join, while a code can only identify one
+        // filament and spool weight once both copies have been combined.
+        let retail = "00036000291452", sku = "sku:PETG-Orange"
+        try firstPurchase.products[0].linkBarcode(retail, capacity: 1000)
+        try secondPurchase.products[0].linkBarcode(sku, capacity: 500)
+        let linked = try merge(firstPurchase, secondPurchase)
+        try expect(linked.products[0].barcodeCapacities == [retail: 1000, sku: 500], "independent barcode links survive sync")
+        try expect(linked.products[0].rolls.count == 3, "both scanned receipts survive sync")
+        var wrongSize = secondPurchase
+        try wrongSize.products[0].linkBarcode(retail, capacity: 500)
+        try conflict("one barcode mapped to different roll weights") { _ = try merge(firstPurchase, wrongSize) }
+        var wrongProduct = base
+        var blue = Filament(name: "Blue", brand: "SUNLU")
+        try blue.linkBarcode(retail, capacity: 1000)
+        wrongProduct.products.append(blue)
+        try conflict("one barcode mapped to different products") { _ = try merge(firstPurchase, wrongProduct) }
+
+        var knownMatch = base
+        try knownMatch.products[0].linkBarcode(retail, capacity: 1000)
+        knownMatch.products.append(Filament(name: "Blue", brand: "SUNLU"))
+        var unlinked = knownMatch
+        unlinked.products[0].barcodeCapacities = nil
+        var relinked = unlinked
+        try relinked.products[1].linkBarcode(retail, capacity: 750)
+        let concurrentPrint = printUsage(knownMatch, id: "orange-print", grams: 10)
+        let afterMove = try merge(relinked, concurrentPrint, ancestor: knownMatch)
+        try expect(afterMove.products[1].barcodeCapacities == [retail:750] &&
+                   afterMove.products[0].barcodeCapacities == nil &&
+                   afterMove.usage == concurrentPrint.usage && afterMove.products[0].rolls == concurrentPrint.products[0].rolls,
+                   "moving a barcode preserves a concurrent print on its original filament")
+        try conflict("removing a match while another device reassigns it") {
+            _ = try merge(unlinked, relinked, ancestor: knownMatch)
+        }
+        try conflict("reassigning a match while another device corrects its weight") {
+            var resized = knownMatch
+            resized.products[0].barcodeCapacities = [retail:500]
+            _ = try merge(relinked, resized, ancestor: knownMatch)
+        }
+
         var undone = a
         undone.usage.removeAll()
         undone.products[0].rolls[0] = roll

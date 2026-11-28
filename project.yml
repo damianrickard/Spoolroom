@@ -8,7 +8,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "3"
+    CURRENT_PROJECT_VERSION: "4"
     CODE_SIGN_STYLE: Automatic
     SPOOLROOM_CONTAINER_ID: iCloud.com.damianrickard.spoolroom
     SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SPOOLROOM_ICLOUD"
@@ -37,6 +37,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         SpoolroomCloudContainer: $(SPOOLROOM_CONTAINER_ID)
+        NSCameraUsageDescription: Scan a filament package barcode to add rolls to your inventory.
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

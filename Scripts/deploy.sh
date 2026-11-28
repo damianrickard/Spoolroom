@@ -1,8 +1,10 @@
 #!/bin/bash
 # Install signed development builds in Applications and on a paired iPhone.
 set -euo pipefail
+iphone_only=false
+if [[ ${1:-} == --iphone-only ]]; then iphone_only=true; shift; fi
 if [[ $# -ne 1 || -z "$1" ]]; then
-    echo "Usage: $0 'iPhone name or device identifier'" >&2
+    echo "Usage: $0 [--iphone-only] 'iPhone name or device identifier'" >&2
     exit 2
 fi
 device=$1
@@ -38,32 +40,34 @@ verify() {
     fi
 }
 
-build 'Spoolroom Mac' "platform=macOS,arch=$(uname -m)" mac
-mac_app="$build_dir/mac/Build/Products/Debug/Spoolroom.app"
-verify "$mac_app" "$mac_app/Contents/Info.plist"
 target=/Applications/Spoolroom.app
-mac_id=$(read_key "$mac_app/Contents/Info.plist" CFBundleIdentifier)
-if [[ -L "$target" || ( -e "$target" && "$(read_key "$target/Contents/Info.plist" CFBundleIdentifier)" != "$mac_id" ) ]]; then
-    echo "A different application or symbolic link occupies $target." >&2
-    exit 1
-fi
-stage=$(mktemp -d '/Applications/.Spoolroom-install.XXXXXX')
-ditto "$mac_app" "$stage/Spoolroom.app"
-verify "$stage/Spoolroom.app" "$stage/Spoolroom.app/Contents/Info.plist"
-# Swap complete bundles atomically so an interrupted install preserves a working app.
-xcrun swift - "$stage/Spoolroom.app" "$target" <<'SWIFT'
+if [[ $iphone_only == false ]]; then
+    build 'Spoolroom Mac' "platform=macOS,arch=$(uname -m)" mac
+    mac_app="$build_dir/mac/Build/Products/Debug/Spoolroom.app"
+    verify "$mac_app" "$mac_app/Contents/Info.plist"
+    mac_id=$(read_key "$mac_app/Contents/Info.plist" CFBundleIdentifier)
+    if [[ -L "$target" || ( -e "$target" && "$(read_key "$target/Contents/Info.plist" CFBundleIdentifier)" != "$mac_id" ) ]]; then
+        echo "A different application or symbolic link occupies $target." >&2
+        exit 1
+    fi
+    stage=$(mktemp -d '/Applications/.Spoolroom-install.XXXXXX')
+    ditto "$mac_app" "$stage/Spoolroom.app"
+    verify "$stage/Spoolroom.app" "$stage/Spoolroom.app/Contents/Info.plist"
+    # Swap complete bundles atomically so an interrupted install preserves a working app.
+    xcrun swift - "$stage/Spoolroom.app" "$target" <<'SWIFT'
 import Darwin
 import Foundation
 let staged = CommandLine.arguments[1], target = CommandLine.arguments[2]
 let flags = FileManager.default.fileExists(atPath: target) ? RENAME_SWAP : RENAME_EXCL
 guard renamex_np(staged, target, UInt32(flags)) == 0 else { perror("Installing Spoolroom"); exit(1) }
 SWIFT
-echo "Installed $target (build $(read_key "$target/Contents/Info.plist" CFBundleVersion))."
+    echo "Installed $target (build $(read_key "$target/Contents/Info.plist" CFBundleVersion))."
+fi
 
 build 'Spoolroom iOS' 'generic/platform=iOS' ios
 ios_app="$build_dir/ios/Build/Products/Debug-iphoneos/Spoolroom.app"
 verify "$ios_app" "$ios_app/Info.plist"
-if [[ "$(read_key "$ios_app/Info.plist" SpoolroomCloudContainer)" != "$(read_key "$target/Contents/Info.plist" SpoolroomCloudContainer)" ]]; then
+if [[ $iphone_only == false && "$(read_key "$ios_app/Info.plist" SpoolroomCloudContainer)" != "$(read_key "$target/Contents/Info.plist" SpoolroomCloudContainer)" ]]; then
     echo 'The iPhone build uses a different iCloud container from the Mac build.' >&2
     exit 1
 fi

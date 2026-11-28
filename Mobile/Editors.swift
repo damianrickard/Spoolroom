@@ -84,10 +84,16 @@ struct MobileFilamentEditor: View {
     @State private var packPricing = false
     @State private var threshold: String
     @State private var failure: String?
+    @State private var saved = false
+    private let scannedBarcode: String?
+    private let onSaved: (() -> Void)?
 
-    init(product: Filament?, store: InventoryStore) {
+    init(product: Filament?, store: InventoryStore, newDraft: Filament? = nil,
+         scannedBarcode: String? = nil, onSaved: (() -> Void)? = nil) {
         self.store = store
-        let value = product ?? Filament()
+        self.scannedBarcode = scannedBarcode
+        self.onSaved = onSaved
+        let value = product ?? newDraft ?? Filament()
         _original = State(initialValue: product)
         _draft = State(initialValue: value)
         _capacity = State(initialValue: String(value.capacity))
@@ -105,6 +111,12 @@ struct MobileFilamentEditor: View {
         Array(Set(["PLA", "PETG", "ABS", "ASA", "TPU", "PA", "PC", "PVA", "HIPS"] + store.data.products.map(\.material))).sorted()
     }
 
+    private var saveTitle: String {
+        guard scannedBarcode != nil else { return "Save" }
+        guard let count = Int(quantity), (1...999).contains(count) else { return "Add rolls" }
+        return count == 1 ? "Add 1 roll" : "Add \(count) rolls"
+    }
+
     private var color: Binding<Color> {
         Binding(get: { swatch(draft.hex) }, set: { selected in
             let components = selected.resolve(in: EnvironmentValues())
@@ -117,6 +129,9 @@ struct MobileFilamentEditor: View {
         NavigationStack {
             Form {
                 Section("Filament") {
+                    if let scannedBarcode {
+                        LabeledContent("Barcode", value: SpoolScan.display(scannedBarcode))
+                    }
                     EntryField(title: "Brand", value: $draft.brand, placeholder: "SUNLU", suggestions: brands)
                     EntryField(title: "Material", value: $draft.material, placeholder: "PETG", suggestions: materials)
                     EntryField(title: "Color name", value: $draft.name, placeholder: "Sage Green")
@@ -135,7 +150,10 @@ struct MobileFilamentEditor: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Save", action: save) }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(saveTitle, action: save)
+                        .disabled(saved)
+                }
             }
             .modifier(SaveError(message: $failure))
         }
@@ -181,6 +199,7 @@ struct MobileFilamentEditor: View {
     }
 
     private func save() {
+        guard !saved else { return }
         do {
             var item = draft
             item.name = item.name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -200,6 +219,7 @@ struct MobileFilamentEditor: View {
             let amount = price.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0 : try decimal(price, 0...100_000, "the purchase price")
             item.price = packPricing ? amount / Double(count) : amount
             if original == nil {
+                if let scannedBarcode { try item.linkBarcode(scannedBarcode, capacity: item.capacity) }
                 let openWeight = firstOpen ? try whole(firstLeft, 0...item.capacity, "the remaining filament") : item.capacity
                 item.rolls = (0..<count).map { index in
                     let open = index == 0 && firstOpen
@@ -216,6 +236,8 @@ struct MobileFilamentEditor: View {
                     inventory.products.append(item)
                 }
             }
+            saved = true
+            onSaved?()
             dismiss()
         } catch { failure = error.localizedDescription }
     }

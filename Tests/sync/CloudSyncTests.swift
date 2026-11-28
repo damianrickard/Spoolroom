@@ -29,6 +29,30 @@ private final class TestCloud: InventoryCloudTransport {
 }
 
 @main struct CloudSyncTests {
+    static func testLegacyBarcodeRoundTrip(in directory: URL) throws {
+        var blue = Filament(name: "Blue", brand: "Test", rolls: [Roll()])
+        blue.barcodeCapacities = ["00036000291452": 750]
+        let record = CKRecord(recordType: "SpoolroomInventory")
+        let file = directory.appendingPathComponent("links.json")
+        try CloudBarcodeLinks.attach(from: InventoryData(products: [blue]), to: record, file: file)
+
+        // A build 3 client edits the base inventory without decoding the new keys.
+        var oldClientCopy = blue
+        oldClientCopy.barcodeCapacities = nil
+        oldClientCopy.location = "Cabinet"
+        var updated = InventoryData(products: [oldClientCopy])
+        try CloudBarcodeLinks.restore(from: record, into: &updated)
+        precondition(updated.products[0].location == "Cabinet")
+        precondition(updated.products[0].barcodeCapacities == blue.barcodeCapacities)
+
+        updated.products.removeAll()
+        try CloudBarcodeLinks.restore(from: record, into: &updated)
+        precondition(updated.products.isEmpty)
+        try CloudBarcodeLinks.attach(from: updated, to: record, file: file)
+        precondition(record[CloudBarcodeLinks.field] == nil)
+        print("Barcode links survive legacy stock edits and respect filament deletion.")
+    }
+
     @MainActor static func settle(_ sync: CloudSync) async {
         for _ in 0..<600 {
             if !sync.isBusy { return }
@@ -38,6 +62,36 @@ private final class TestCloud: InventoryCloudTransport {
     }
     @MainActor static func check(_ sync: CloudSync) async {
         sync.syncNow(); await settle(sync)
+    }
+    @MainActor static func testBarcodeCorrections(in directory: URL) async throws {
+        let phone = InventoryStore(directory: directory.appendingPathComponent("barcode-phone"))
+        let mac = InventoryStore(directory: directory.appendingPathComponent("barcode-mac"))
+        let cloud = TestCloud()
+        let sender = CloudSync(store: phone, transport: cloud)
+        let receiver = CloudSync(store: mac, transport: cloud)
+        let code = "00036000291452"
+        var blue = Filament(name: "Blue", brand: "Test", rolls: [Roll()])
+        let green = Filament(name: "Green", brand: "Test", rolls: [Roll()])
+        try blue.linkBarcode(code, capacity: 1000)
+        try phone.change { $0.products = [blue, green] }
+        sender.setEnabled(true); await settle(sender)
+        receiver.setEnabled(true); await settle(receiver)
+
+        let original = BarcodeMatch(productID: blue.id, capacity: 1000)
+        let corrected = BarcodeMatch(productID: green.id, capacity: 750)
+        try phone.updateBarcodeMatch(code, expected: original, replacement: corrected)
+        try mac.logUsage(productID: blue.id, rollID: blue.rolls[0].id, grams: 20, project: "Test print")
+        await check(receiver); await check(sender); await check(receiver)
+        precondition(!sender.hasConflict && mac.data == phone.data)
+        precondition(mac.data.product(forBarcode: code)?.id == green.id)
+        precondition(mac.data.product(forBarcode: code)?.barcodeCapacities?[code] == 750)
+        precondition(mac.data.products[0].remaining == 980 && mac.data.usage.count == 1)
+
+        try phone.updateBarcodeMatch(code, expected: corrected, replacement: nil)
+        await check(sender); await check(receiver)
+        precondition(mac.data == phone.data && mac.data.product(forBarcode: code) == nil)
+        precondition(mac.data.products.map { $0.rolls.count } == [1, 1] && mac.data.usage.count == 1)
+        print("Reassigned and forgotten barcode matches sync alongside stock and print history.")
     }
     @MainActor static func testLostReceiptWithLaterCloudWrite(in dir: URL) async throws {
         let macDirectory = dir.appendingPathComponent("lost-receipt-mac")
@@ -92,6 +146,9 @@ private final class TestCloud: InventoryCloudTransport {
     @MainActor static func main() async throws {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: dir) }
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        try testLegacyBarcodeRoundTrip(in: dir)
+        try await testBarcodeCorrections(in: dir)
         try await testLostReceiptWithLaterCloudWrite(in: dir)
         let a = InventoryStore(directory: dir.appendingPathComponent("a"))
         let b = InventoryStore(directory: dir.appendingPathComponent("b"))

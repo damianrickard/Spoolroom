@@ -7,6 +7,51 @@ struct InventoryError: LocalizedError {
     var errorDescription: String? { message }
 }
 
+enum SpoolBarcode {
+    /// GTINs are numeric identifiers. Keep leading zeros and compare all retail formats at 14 digits.
+    static func canonical(_ input: String) -> String? {
+        if input.hasPrefix("sku:") { return vendorCode(String(input.dropFirst(4))) }
+        let value = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        let digits = value.utf8
+        guard [8, 12, 13, 14].contains(digits.count),
+              digits.allSatisfy({ (48...57).contains($0) }), digits.contains(where: { $0 != 48 }) else { return nil }
+        let sum = digits.reversed().enumerated().reduce(0) { total, entry in
+            total + Int(entry.element - 48) * (entry.offset.isMultiple(of: 2) ? 1 : 3)
+        }
+        guard sum.isMultiple(of: 10) else { return nil }
+        return String(repeating: "0", count: 14 - digits.count) + value
+    }
+
+    /// Linear manufacturer SKUs may be case sensitive and use the same digits as a GTIN.
+    static func vendorCode(_ input: String) -> String? {
+        let bytes = input.utf8
+        guard (1...128).contains(bytes.count), bytes.contains(where: { $0 != 32 }),
+              bytes.allSatisfy({ (32...126).contains($0) }) else { return nil }
+        return "sku:" + input
+    }
+
+    /// UPC-E and EAN-8 are both eight digits. Only use this decoder for the UPC-E symbology.
+    static func expandedUPCE(_ input: String) -> String? {
+        let digits = Array(input.utf8)
+        guard digits.count == 8, digits[0] == 48 || digits[0] == 49,
+              digits.allSatisfy({ (48...57).contains($0) }) else { return nil }
+        let parts: [String]
+        func group(_ range: ClosedRange<Int>) -> String { String(decoding: digits[range], as: UTF8.self) }
+        switch digits[6] {
+        case 48...50: parts = [group(0...2), group(6...6), "0000", group(3...5)]
+        case 51:      parts = [group(0...3), "00000", group(4...5)]
+        case 52:      parts = [group(0...4), "00000", group(5...5)]
+        default:      parts = [group(0...5), "0000", group(6...6)]
+        }
+        return canonical(parts.joined() + group(7...7))
+    }
+}
+
+struct BarcodeMatch: Equatable {
+    let productID: String
+    let capacity: Int
+}
+
 struct Roll: Identifiable, Codable, Hashable {
     var id = UUID().uuidString
     var capacity = 1000
@@ -32,6 +77,20 @@ struct Filament: Identifiable, Codable, Hashable {
     var rolls: [Roll] = []
     var photo: Data?
     var photoSource: String?
+    // Absent in older inventories. A package barcode remembers its own spool size.
+    var barcodeCapacities: [String: Int]?
+
+    mutating func linkBarcode(_ barcode: String, capacity: Int) throws {
+        guard let key = SpoolBarcode.canonical(barcode), (1...100_000).contains(capacity) else {
+            throw InventoryError("Enter a valid package barcode and roll weight.")
+        }
+        var links = barcodeCapacities ?? [:]
+        if let saved = links[key], saved != capacity {
+            throw InventoryError("This barcode is already linked to a \(saved) g roll. Scan it again to review the saved match.")
+        }
+        links[key] = capacity
+        barcodeCapacities = links
+    }
 
     var remaining: Int { rolls.reduce(0) { $0 + $1.left } }
     var liveCount: Int { rolls.filter { $0.left > 0 }.count }
@@ -62,6 +121,7 @@ struct InventoryData: Codable, Equatable {
     func validate(checkPhotos: Bool = true) throws {
         guard version == 1 else { throw InventoryError("This inventory was saved in an unsupported format.") }
         var identifiers: Set<String> = []
+        var barcodes: Set<String> = []
         func insert(_ id: String) throws {
             guard Self.requiredText(id), identifiers.insert(id).inserted else {
                 throw InventoryError("Each filament, roll, and usage entry needs a unique identifier.")
@@ -69,6 +129,14 @@ struct InventoryData: Codable, Equatable {
         }
         for p in products {
             try insert(p.id)
+            for (key, capacity) in p.barcodeCapacities ?? [:] {
+                guard SpoolBarcode.canonical(key) == key, (1...100_000).contains(capacity) else {
+                    throw InventoryError("A barcode or its roll weight is invalid for \(p.name).")
+                }
+                guard barcodes.insert(key).inserted else {
+                    throw InventoryError("The same package barcode is linked to more than one filament.")
+                }
+            }
             guard [p.name, p.brand, p.material].allSatisfy(Self.requiredText),
                   p.variant.count <= 200, p.location.count <= 200, p.notes.count <= 3000,
                   Self.validHex(p.hex) else {
@@ -100,6 +168,11 @@ struct InventoryData: Codable, Equatable {
             }
             // Product and roll snapshots remain useful after the original product is deleted.
         }
+    }
+
+    func product(forBarcode barcode: String) -> Filament? {
+        guard let key = SpoolBarcode.canonical(barcode) else { return nil }
+        return products.first { $0.barcodeCapacities?[key] != nil }
     }
 
     private static func requiredText(_ s: String) -> Bool {

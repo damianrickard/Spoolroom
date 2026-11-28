@@ -25,6 +25,7 @@ struct SpoolroomMobileApp: App {
 
 enum ShelfSheet: Identifiable {
     case add
+    case scan
     case edit(Filament)
     case roll(Filament, MobileRollAction)
     case chooseShopping
@@ -32,6 +33,7 @@ enum ShelfSheet: Identifiable {
     var id: String {
         switch self {
         case .add: return "add"
+        case .scan: return "scan"
         case .edit(let p): return "edit-" + p.id
         case .roll(let p, _): return "roll-" + p.id
         case .chooseShopping: return "choose-shopping"
@@ -77,6 +79,8 @@ private struct MobileWorkspace: View {
             switch route {
             case .add:
                 MobileFilamentEditor(product: nil, store: store)
+            case .scan:
+                MobileBarcodeScanner(store: store)
             case .edit(let product):
                 MobileFilamentEditor(product: product, store: store)
             case .roll(let product, let action):

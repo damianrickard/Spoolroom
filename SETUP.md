@@ -26,6 +26,8 @@ Debug builds use the development CloudKit environment by default. Before a produ
 
 [Apple’s CloudKit schema deployment guide](https://developer.apple.com/documentation/cloudkit/deploying-an-icloud-container-s-schema)
 
+Build 4 stores barcode matches in the `barcodeLinks` asset field on `SpoolroomInventory`. When preparing a production release, sync one linked barcode in development and include that field in the schema deployment. This keeps barcode matches available when an older Mac client updates stock.
+
 ## Verify sync behavior locally
 
 Run `./Tests/run.sh` in Terminal from the project folder. The tests use temporary inventory files and an in-memory CloudKit substitute. They cover concurrent print usage, conflict resolution, account switching, and interrupted saves.

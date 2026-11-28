@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		0509F747F3F22DAC7C29FD31 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A3F8C173D67B7A7D2058D42 /* Model.swift */; };
 		17DEC0A2BE41C85DF5002AD5 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F98D57C77B5BA848DDF27C /* CloudSync.swift */; };
+		BC0000000000000000000004 /* BarcodeCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0000000000000000000003 /* BarcodeCatalog.swift */; };
+		BC0000000000000000000002 /* BarcodeScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0000000000000000000001 /* BarcodeScanner.swift */; };
 		1BADB3715DFEFC9A055268C3 /* PhotoEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3844CD3F9A49CFE9DBC33EB1 /* PhotoEditor.swift */; };
 		35FFC3AA6529CE22EB7493C7 /* WorkspacePages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 154385A55C33555726A7D752 /* WorkspacePages.swift */; };
 		47B853221F04CB5512A10779 /* InventoryMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51776F2A0ABE006E8788364E /* InventoryMerge.swift */; };
@@ -39,6 +41,8 @@
 		154385A55C33555726A7D752 /* WorkspacePages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspacePages.swift; sourceTree = "<group>"; };
 		2446CEC3619742E493B4F4D6 /* MobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileApp.swift; sourceTree = "<group>"; };
 		3457BB451CB50B99DDC08225 /* MobileAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = MobileAssets.xcassets; sourceTree = "<group>"; };
+		BC0000000000000000000003 /* BarcodeCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeCatalog.swift; sourceTree = "<group>"; };
+		BC0000000000000000000001 /* BarcodeScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScanner.swift; sourceTree = "<group>"; };
 		3844CD3F9A49CFE9DBC33EB1 /* PhotoEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditor.swift; sourceTree = "<group>"; };
 		4CC7A3DD6BD8E170C913931C /* OfficialCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfficialCatalog.swift; sourceTree = "<group>"; };
 		51776F2A0ABE006E8788364E /* InventoryMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryMerge.swift; sourceTree = "<group>"; };
@@ -101,6 +105,8 @@
 				F8B88921657CA27CDD32F836 /* Editors.swift */,
 				FA655D6DB4A627F5A46D98E0 /* InventoryViews.swift */,
 				2446CEC3619742E493B4F4D6 /* MobileApp.swift */,
+				BC0000000000000000000003 /* BarcodeCatalog.swift */,
+				BC0000000000000000000001 /* BarcodeScanner.swift */,
 				3844CD3F9A49CFE9DBC33EB1 /* PhotoEditor.swift */,
 				706066003855A9D47E668201 /* Settings.swift */,
 			);
@@ -242,6 +248,8 @@
 				75C70517C47DDA024E32C43D /* MobileApp.swift in Sources */,
 				0509F747F3F22DAC7C29FD31 /* Model.swift in Sources */,
 				6814CD93E61EABF63904F85E /* OfficialCatalog.swift in Sources */,
+				BC0000000000000000000004 /* BarcodeCatalog.swift in Sources */,
+				BC0000000000000000000002 /* BarcodeScanner.swift in Sources */,
 				1BADB3715DFEFC9A055268C3 /* PhotoEditor.swift in Sources */,
 				AD56EF7C6530F03465F7B61D /* Settings.swift in Sources */,
 				7C282F27F4037021F6EF16CD /* Store.swift in Sources */,
@@ -307,7 +315,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -374,7 +382,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

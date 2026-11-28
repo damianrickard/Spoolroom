@@ -37,7 +37,7 @@ enum InventoryMerge {
                 }
             }
         }
-        let products = try records(base.products, local.products, remote.products, label: "a filament") { original, here, there in
+        var products = try records(base.products, local.products, remote.products, label: "a filament") { original, here, there in
             var result = original
             let field = "\(original.brand) \(original.name)"
             func attribute<T: Equatable>(_ key: WritableKeyPath<Filament, T>, _ title: String) throws {
@@ -77,6 +77,10 @@ enum InventoryMerge {
             }
             return result
         }
+        let links = try mergeBarcodeMatches(base, local, remote)
+        for index in products.indices {
+            products[index].barcodeCapacities = links[products[index].id]
+        }
         // New prints go ahead of older acknowledged prints with the same date.
         let existing = Set(base.usage.map(\.id))
         let ordered = usage.sorted { a, b in
@@ -92,6 +96,28 @@ enum InventoryMerge {
             throw Conflict(reason: error.localizedDescription)
         }
         return result
+    }
+
+    // Filament and roll size form a single barcode match. Reconciling per
+    // product would silently accept a reassignment over a concurrent unlink.
+    private static func mergeBarcodeMatches(_ base: InventoryData, _ local: InventoryData, _ remote: InventoryData) throws -> [String: [String: Int]] {
+        func index(_ snapshot: InventoryData) -> [String: BarcodeMatch] {
+            var matches: [String: BarcodeMatch] = [:]
+            for product in snapshot.products {
+                for (key, grams) in product.barcodeCapacities ?? [:] {
+                    matches[key] = BarcodeMatch(productID: product.id, capacity: grams)
+                }
+            }
+            return matches
+        }
+        let before = index(base), here = index(local), there = index(remote)
+        var byProduct: [String: [String: Int]] = [:]
+        for key in Set(before.keys).union(here.keys).union(there.keys) {
+            if let match = try value(before[key], here[key], there[key], field: "the match for barcode \(key)") {
+                byProduct[match.productID, default: [:]][key] = match.capacity
+            }
+        }
+        return byProduct
     }
 
     private struct Photo: Equatable {
