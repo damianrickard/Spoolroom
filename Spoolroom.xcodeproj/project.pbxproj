@@ -1,0 +1,496 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0509F747F3F22DAC7C29FD31 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A3F8C173D67B7A7D2058D42 /* Model.swift */; };
+		17DEC0A2BE41C85DF5002AD5 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F98D57C77B5BA848DDF27C /* CloudSync.swift */; };
+		1BADB3715DFEFC9A055268C3 /* PhotoEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3844CD3F9A49CFE9DBC33EB1 /* PhotoEditor.swift */; };
+		35FFC3AA6529CE22EB7493C7 /* WorkspacePages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 154385A55C33555726A7D752 /* WorkspacePages.swift */; };
+		47B853221F04CB5512A10779 /* InventoryMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51776F2A0ABE006E8788364E /* InventoryMerge.swift */; };
+		4D225880ADD22764ED8ECBFE /* SpoolroomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C483C9EA205FE1C1E4D5D31 /* SpoolroomApp.swift */; };
+		6814CD93E61EABF63904F85E /* OfficialCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC7A3DD6BD8E170C913931C /* OfficialCatalog.swift */; };
+		74F8E6A8C59B002C46518C5F /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74399134E1A8EA9ECD5CDE1 /* LibraryView.swift */; };
+		75C70517C47DDA024E32C43D /* MobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2446CEC3619742E493B4F4D6 /* MobileApp.swift */; };
+		760A8A195CFAEB5B4093F891 /* InventoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA655D6DB4A627F5A46D98E0 /* InventoryViews.swift */; };
+		7C282F27F4037021F6EF16CD /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85685C0460F612AB6E14BA2 /* Store.swift */; };
+		848BA96CE53A2BAC5FA561B1 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = F00C3AC87D2DC080ACB089A5 /* AppIcon.icns */; };
+		870F22DF5F47A520BDDDB2EC /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85685C0460F612AB6E14BA2 /* Store.swift */; };
+		8B140CF013E436080A2D8953 /* OfficialCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC7A3DD6BD8E170C913931C /* OfficialCatalog.swift */; };
+		8FF0C9FE5248C748F494CB0A /* InventoryMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51776F2A0ABE006E8788364E /* InventoryMerge.swift */; };
+		94311A0FC1279C4595512D8D /* ManufacturerPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60D72EA38282636A531A222 /* ManufacturerPhoto.swift */; };
+		975F597471C658AA6A9FBBA2 /* SyncSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9504FD43FF0E68C310608141 /* SyncSettings.swift */; };
+		AD56EF7C6530F03465F7B61D /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 706066003855A9D47E668201 /* Settings.swift */; };
+		B6D800587D18E4AA5468DFE7 /* Editors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B88921657CA27CDD32F836 /* Editors.swift */; };
+		BD6A3736EEB4BD967BF648BD /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A3F8C173D67B7A7D2058D42 /* Model.swift */; };
+		C13E36983935CBD7C8EEBACA /* MobileAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3457BB451CB50B99DDC08225 /* MobileAssets.xcassets */; };
+		DC6AE315BD9328D6F691A809 /* Editors.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F57155368FD940E35BF217 /* Editors.swift */; };
+		E6C56B03A39B170F3B81CBC5 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F98D57C77B5BA848DDF27C /* CloudSync.swift */; };
+		EE4B8BB92E0894EA69C89A62 /* ManufacturerPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60D72EA38282636A531A222 /* ManufacturerPhoto.swift */; };
+		FF5D661C35346B30D7C311F7 /* SyncSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9504FD43FF0E68C310608141 /* SyncSettings.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0C483C9EA205FE1C1E4D5D31 /* SpoolroomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpoolroomApp.swift; sourceTree = "<group>"; };
+		154385A55C33555726A7D752 /* WorkspacePages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspacePages.swift; sourceTree = "<group>"; };
+		2446CEC3619742E493B4F4D6 /* MobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileApp.swift; sourceTree = "<group>"; };
+		3457BB451CB50B99DDC08225 /* MobileAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = MobileAssets.xcassets; sourceTree = "<group>"; };
+		3844CD3F9A49CFE9DBC33EB1 /* PhotoEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditor.swift; sourceTree = "<group>"; };
+		4CC7A3DD6BD8E170C913931C /* OfficialCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfficialCatalog.swift; sourceTree = "<group>"; };
+		51776F2A0ABE006E8788364E /* InventoryMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryMerge.swift; sourceTree = "<group>"; };
+		706066003855A9D47E668201 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		9504FD43FF0E68C310608141 /* SyncSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncSettings.swift; sourceTree = "<group>"; };
+		96161A9965CEDCE12DC75DC8 /* Spoolroom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Spoolroom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A3F8C173D67B7A7D2058D42 /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		A60D72EA38282636A531A222 /* ManufacturerPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManufacturerPhoto.swift; sourceTree = "<group>"; };
+		B74399134E1A8EA9ECD5CDE1 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		BAAA6CB4AF9840F48773D96B /* Spoolroom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Spoolroom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C85685C0460F612AB6E14BA2 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		C9F98D57C77B5BA848DDF27C /* CloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSync.swift; sourceTree = "<group>"; };
+		E9F57155368FD940E35BF217 /* Editors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Editors.swift; sourceTree = "<group>"; };
+		F00C3AC87D2DC080ACB089A5 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		F8B88921657CA27CDD32F836 /* Editors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Editors.swift; sourceTree = "<group>"; };
+		FA655D6DB4A627F5A46D98E0 /* InventoryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryViews.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1871D8160F268EF3DBF61D7E = {
+			isa = PBXGroup;
+			children = (
+				7AB053517A46FF6054DA50F8 /* Mobile */,
+				619EB8C85A7214331B3A50B8 /* Native */,
+				6D902DCDF350F6458C3C1D63 /* Resources */,
+				AE6F30816A179FF7A084CB70 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		619EB8C85A7214331B3A50B8 /* Native */ = {
+			isa = PBXGroup;
+			children = (
+				C9F98D57C77B5BA848DDF27C /* CloudSync.swift */,
+				E9F57155368FD940E35BF217 /* Editors.swift */,
+				51776F2A0ABE006E8788364E /* InventoryMerge.swift */,
+				B74399134E1A8EA9ECD5CDE1 /* LibraryView.swift */,
+				A60D72EA38282636A531A222 /* ManufacturerPhoto.swift */,
+				9A3F8C173D67B7A7D2058D42 /* Model.swift */,
+				4CC7A3DD6BD8E170C913931C /* OfficialCatalog.swift */,
+				0C483C9EA205FE1C1E4D5D31 /* SpoolroomApp.swift */,
+				C85685C0460F612AB6E14BA2 /* Store.swift */,
+				9504FD43FF0E68C310608141 /* SyncSettings.swift */,
+				154385A55C33555726A7D752 /* WorkspacePages.swift */,
+			);
+			path = Native;
+			sourceTree = "<group>";
+		};
+		6D902DCDF350F6458C3C1D63 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F00C3AC87D2DC080ACB089A5 /* AppIcon.icns */,
+				3457BB451CB50B99DDC08225 /* MobileAssets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		7AB053517A46FF6054DA50F8 /* Mobile */ = {
+			isa = PBXGroup;
+			children = (
+				F8B88921657CA27CDD32F836 /* Editors.swift */,
+				FA655D6DB4A627F5A46D98E0 /* InventoryViews.swift */,
+				2446CEC3619742E493B4F4D6 /* MobileApp.swift */,
+				3844CD3F9A49CFE9DBC33EB1 /* PhotoEditor.swift */,
+				706066003855A9D47E668201 /* Settings.swift */,
+			);
+			path = Mobile;
+			sourceTree = "<group>";
+		};
+		AE6F30816A179FF7A084CB70 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BAAA6CB4AF9840F48773D96B /* Spoolroom.app */,
+				96161A9965CEDCE12DC75DC8 /* Spoolroom.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1026BC97EB32B5C64C4321F0 /* Spoolroom iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 639F7E72211C6DBFB5A7312D /* Build configuration list for PBXNativeTarget "Spoolroom iOS" */;
+			buildPhases = (
+				9948724606FEF750E2212D95 /* Sources */,
+				4124C7F529DC2F0DDF131478 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Spoolroom iOS";
+			packageProductDependencies = (
+			);
+			productName = "Spoolroom iOS";
+			productReference = 96161A9965CEDCE12DC75DC8 /* Spoolroom.app */;
+			productType = "com.apple.product-type.application";
+		};
+		91D6F67129CACE54AD2AF3D7 /* Spoolroom Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C9C8DB5581D9E95837676FF3 /* Build configuration list for PBXNativeTarget "Spoolroom Mac" */;
+			buildPhases = (
+				65A93DB2C90416EAD9C0A55C /* Sources */,
+				2F60C0AC5DC9E8F9FAF7EF9C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Spoolroom Mac";
+			packageProductDependencies = (
+			);
+			productName = "Spoolroom Mac";
+			productReference = BAAA6CB4AF9840F48773D96B /* Spoolroom.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CD4FECDB118216BDB9E37116 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1026BC97EB32B5C64C4321F0 = {
+						ProvisioningStyle = Automatic;
+					};
+					91D6F67129CACE54AD2AF3D7 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F1857189DB0CF275FBF60E4F /* Build configuration list for PBXProject "Spoolroom" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1871D8160F268EF3DBF61D7E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AE6F30816A179FF7A084CB70 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1026BC97EB32B5C64C4321F0 /* Spoolroom iOS */,
+				91D6F67129CACE54AD2AF3D7 /* Spoolroom Mac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2F60C0AC5DC9E8F9FAF7EF9C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				848BA96CE53A2BAC5FA561B1 /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4124C7F529DC2F0DDF131478 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C13E36983935CBD7C8EEBACA /* MobileAssets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		65A93DB2C90416EAD9C0A55C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E6C56B03A39B170F3B81CBC5 /* CloudSync.swift in Sources */,
+				DC6AE315BD9328D6F691A809 /* Editors.swift in Sources */,
+				47B853221F04CB5512A10779 /* InventoryMerge.swift in Sources */,
+				74F8E6A8C59B002C46518C5F /* LibraryView.swift in Sources */,
+				EE4B8BB92E0894EA69C89A62 /* ManufacturerPhoto.swift in Sources */,
+				BD6A3736EEB4BD967BF648BD /* Model.swift in Sources */,
+				8B140CF013E436080A2D8953 /* OfficialCatalog.swift in Sources */,
+				4D225880ADD22764ED8ECBFE /* SpoolroomApp.swift in Sources */,
+				870F22DF5F47A520BDDDB2EC /* Store.swift in Sources */,
+				FF5D661C35346B30D7C311F7 /* SyncSettings.swift in Sources */,
+				35FFC3AA6529CE22EB7493C7 /* WorkspacePages.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9948724606FEF750E2212D95 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17DEC0A2BE41C85DF5002AD5 /* CloudSync.swift in Sources */,
+				B6D800587D18E4AA5468DFE7 /* Editors.swift in Sources */,
+				8FF0C9FE5248C748F494CB0A /* InventoryMerge.swift in Sources */,
+				760A8A195CFAEB5B4093F891 /* InventoryViews.swift in Sources */,
+				94311A0FC1279C4595512D8D /* ManufacturerPhoto.swift in Sources */,
+				75C70517C47DDA024E32C43D /* MobileApp.swift in Sources */,
+				0509F747F3F22DAC7C29FD31 /* Model.swift in Sources */,
+				6814CD93E61EABF63904F85E /* OfficialCatalog.swift in Sources */,
+				1BADB3715DFEFC9A055268C3 /* PhotoEditor.swift in Sources */,
+				AD56EF7C6530F03465F7B61D /* Settings.swift in Sources */,
+				7C282F27F4037021F6EF16CD /* Store.swift in Sources */,
+				975F597471C658AA6A9FBBA2 /* SyncSettings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0855C561AAC727ADE40265B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/iCloud.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = RFS7E3TG9V;
+				INFOPLIST_FILE = "Resources/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.damianrickard.spoolroom.ios;
+				PRODUCT_NAME = Spoolroom;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3972803E55F289683E5F0367 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SPOOLROOM_CONTAINER_ID = iCloud.com.damianrickard.spoolroom;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SPOOLROOM_ICLOUD";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		79AD3094689D4931F33FBFB2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SPOOLROOM_CONTAINER_ID = iCloud.com.damianrickard.spoolroom;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SPOOLROOM_ICLOUD";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9A72C0D91A3F793951EC22AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/iCloud.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = RFS7E3TG9V;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Resources/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.damianrickard.spoolroom;
+				PRODUCT_NAME = Spoolroom;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		AE1E54E552CFD5EB00BFC5CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/iCloud.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = RFS7E3TG9V;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Resources/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.damianrickard.spoolroom;
+				PRODUCT_NAME = Spoolroom;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		F55A83859C6B6E05F758A2DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/iCloud.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = RFS7E3TG9V;
+				INFOPLIST_FILE = "Resources/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.damianrickard.spoolroom.ios;
+				PRODUCT_NAME = Spoolroom;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		639F7E72211C6DBFB5A7312D /* Build configuration list for PBXNativeTarget "Spoolroom iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0855C561AAC727ADE40265B4 /* Debug */,
+				F55A83859C6B6E05F758A2DC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C9C8DB5581D9E95837676FF3 /* Build configuration list for PBXNativeTarget "Spoolroom Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE1E54E552CFD5EB00BFC5CC /* Debug */,
+				9A72C0D91A3F793951EC22AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F1857189DB0CF275FBF60E4F /* Build configuration list for PBXProject "Spoolroom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3972803E55F289683E5F0367 /* Debug */,
+				79AD3094689D4931F33FBFB2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CD4FECDB118216BDB9E37116 /* Project object */;
+}

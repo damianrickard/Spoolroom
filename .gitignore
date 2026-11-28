@@ -1,0 +1,18 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.app/
+*.dSYM/
+*.xcarchive/
+*.ipa
+*.mobileprovision
+*.provisionprofile
+*.p12
+/*.zip
+# Local browser prototype, superseded by the native apps.
+/Spoolroom.html
+/build.py
+/src/
